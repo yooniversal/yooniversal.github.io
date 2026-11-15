@@ -67,12 +67,14 @@ record는 파티션별로 고르게 나뉘지만, **전송해야 할 Batch는 �
 
 `linger.ms`가 지나서 Batch를 바꾸는게 아니라면 동일 Batch에 record를 추가한다. 같은 파티션에 연속으로 추가하므로 같은 Batch를 채우게 되고 전송 성능이 좋다.
 
-`linger.ms=0`인 아래 예시에서는 빠른 P0, P2으로 1건씩 바로 내보낸다. 반면 느린 P1은 배치를 내보내지 못하는 동안 4건을 받는다. **선택 횟수가 같아도 느린 파티션에 더 많은 레코드가 몰리는 문제가 있다.**
+`linger.ms=0`인 아래 예시에서는 빠른 P0, P2으로 1건씩 바로 내보낸다. 반면 느린 P1은 배치를 내보내지 못하는 동안 4건을 받는다. **선택 횟수가 같아도 느린 파티션에 더 많은 레코드가 몰릴 수 있다.**
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="/images/kafka-partitioning/sticky-still.webp">
   <img src="/images/kafka-partitioning/sticky.webp" alt="P0과 P2는 레코드 한 건씩 전송한다. 느린 P1은 전송할 수 없어 같은 배치에 네 건을 받은 뒤 선택 대상이 P2로 바뀐다." width="820" height="346" loading="lazy" decoding="async">
 </picture>
+
+- Batch에 여러 record를 쉽게 채우고 보낼 수 있어서 성능이 좋을 때도 있지만, 특정 파티션(P1)에서 처리가 늦어지는 경우 문제가 될 수 있음 (trade-off)
 
 ### BuiltInPartitioner (3.3~) - Adaptive Sticky
 
