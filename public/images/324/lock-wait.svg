@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="246" viewBox="0 0 760 246" role="img" aria-labelledby="title desc">
+  <title id="title">같은 주문 행을 수정할 때 생기는 대기</title>
+  <desc id="desc">부모는 자식 메서드의 반환을 기다리고 자식은 부모가 보유한 주문 행의 락을 기다린다.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="760" height="246" rx="16" fill="#f8fafc"/>
+  <g font-family="Apple SD Gothic Neo, Noto Sans KR, sans-serif" text-anchor="middle" fill="#172033">
+    <rect x="20" y="51" width="218" height="144" rx="10" fill="#dbeafe"/>
+    <text x="129" y="101" font-size="23" font-weight="700">주문 상태 변경</text>
+    <text x="129" y="139" font-size="19">부모 · REQUIRED</text>
+    <text x="129" y="169" font-size="18" fill="#1e40af">주문 행 락 보유</text>
+    <rect x="522" y="51" width="218" height="144" rx="10" fill="#ffedd5"/>
+    <text x="631" y="101" font-size="23" font-weight="700">재고 차감</text>
+    <text x="631" y="139" font-size="19">자식 · REQUIRES_NEW</text>
+    <text x="631" y="169" font-size="18" fill="#9a3412">같은 주문 행 수정</text>
+    <text x="380" y="80" font-size="19">메서드 반환 대기</text>
+    <text x="380" y="190" font-size="19">주문 행 락 해제 대기</text>
+  </g>
+  <g fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M238 100H516"/>
+    <path d="M522 158H244"/>
+  </g>
+</svg>
