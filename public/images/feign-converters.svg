@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="460" viewBox="0 0 720 460" role="img" aria-labelledby="title">
+  <title id="title">최초 Feign 동시 호출 시 발생할 수 있는 Race Condition</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#42566e"/></marker>
+  </defs>
+  <rect width="720" height="460" rx="12" fill="#f8fafc"/>
+  <g fill="#e1eaf5">
+    <rect x="16" y="16" width="110" height="40" rx="7"/>
+    <rect x="220" y="16" width="280" height="40" rx="7"/>
+    <rect x="594" y="16" width="110" height="40" rx="7"/>
+  </g>
+  <path d="M71 56V442 M360 56V442 M649 56V442" stroke="#9aacc2" stroke-dasharray="5 4"/>
+  <g stroke="#42566e" stroke-width="1.7" marker-end="url(#arrow)">
+    <path d="M71 103H360"/>
+    <path d="M649 209H360"/>
+    <path d="M360 295H649" stroke-dasharray="6 4"/>
+    <path d="M360 431H71" stroke-dasharray="6 4"/>
+  </g>
+  <rect x="215" y="119" width="290" height="55" rx="6" fill="#ffedcf"/>
+  <rect x="257" y="222" width="206" height="34" rx="6" fill="#ffedcf"/>
+  <rect x="437" y="310" width="265" height="55" rx="6" fill="#fee2e2"/>
+  <rect x="249" y="370" width="222" height="34" rx="6" fill="#d3f1e6"/>
+  <g font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="17" fill="#20364e" text-anchor="middle">
+    <g font-weight="bold">
+      <text x="71" y="42">Thread A</text>
+      <text x="360" y="42">FeignHttpMessageConverters</text>
+      <text x="649" y="42">Thread B</text>
+    </g>
+    <text x="215" y="94">getConverters()</text>
+    <text x="360" y="141">converters == null</text>
+    <text x="360" y="163">필드에 빈 ArrayList 할당</text>
+    <text x="504" y="200">getConverters()</text>
+    <text x="360" y="245">converters != null</text>
+    <text x="504" y="286">빈 리스트 반환</text>
+    <g fill="#a12525">
+      <text x="569" y="332">SpringEncoder에서 조회</text>
+      <text x="569" y="354" font-weight="bold">converter를 찾지 못해 예외 발생</text>
+    </g>
+    <text x="360" y="393" fill="#12634b">converter 등록 완료</text>
+    <text x="215" y="422">초기화된 리스트 반환</text>
+  </g>
+</svg>
